@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 月曆合輯｜安迪哥 × SoR Friends</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm and gentle, a family keepsake for the new year
+   IDEA a photo album holding two calendar sets, with a month-by-month comparison spread
+   PICTURE the two real covers taped side by side, a month print tucked behind
+   COLOUR cream paper and walnut ink; berry for 安迪哥, amber for SoR Friends; dusk band for the year
+   TYPE Noto Serif TC titles, system sans body */
+:root{color-scheme:light;--bg:#fbf4e8;--paper:#fffdf8;--ink:#4a2f1d;--muted:#806654;--line:#ecdcc4;--andy:#c23b6c;--andy-d:#a22c58;--sor:#d9822b;--sor-d:#b8661a;--dusk:#26243f;--dusk2:#34304f;--r:18px;--sh:0 1px 2px #4a2f1d14,0 10px 28px #4a2f1d17}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit}button{cursor:pointer}
+.serif{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+:focus-visible{outline:3px solid var(--sor);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(circle at 12% 10%,#fbd0de 0,#fbd0de00 36%),radial-gradient(circle at 88% 8%,#ffd9a0 0,#ffd9a000 38%),linear-gradient(180deg,#f7e3cf 0%,var(--bg) 80%)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(36px,5vw,64px)}
+.kicker{margin:0;font-size:15px;font-weight:700;color:var(--muted)}
+.kicker b{color:var(--andy)}.kicker i{font-style:normal;color:var(--sor-d);font-weight:700}
+.hero h1{font-size:clamp(36px,5.4vw,58px);line-height:1.08;margin:10px 0 14px;font-weight:900;text-wrap:balance}
+.hero h1 small{display:block;font-size:.44em;font-weight:700;color:var(--muted);margin-top:10px}
+.lead{font-size:18px;margin:0 0 20px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;font-weight:800;text-decoration:none;border:0;transition:transform .15s,background .15s}
+.btn-a{background:var(--andy);color:#fff}.btn-a:hover{background:var(--andy-d);transform:translateY(-1px)}
+.btn-s{background:var(--sor);color:#fff}.btn-s:hover{background:var(--sor-d);transform:translateY(-1px)}
+.btn-c{background:var(--paper);border:1px solid var(--line)}.btn-c:hover{border-color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.facts b{color:var(--ink);font-size:20px;margin-right:4px}
+.count{margin:14px 0 0;font-weight:700;color:var(--andy);font-size:15px;min-height:1.5em}
+.album{position:relative;width:min(100%,540px);aspect-ratio:10/8.6;margin:0 auto}
+.print{position:absolute;padding:7px 7px 9px;background:#fff;border:0;border-radius:6px;box-shadow:0 16px 36px #4a2f1d38;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.print img{display:block;width:100%;height:auto;border-radius:3px}
+.print::before{content:"";position:absolute;top:-9px;left:50%;width:58px;height:18px;margin-left:-29px;background:#f3d9a6cc;transform:rotate(-3deg);border-radius:2px}
+.print span{position:absolute;left:10px;bottom:-14px;font-size:12px;font-weight:800;color:#fff;border-radius:99px;padding:3px 10px}
+.p1{width:47%;left:2%;top:4%;transform:rotate(-6deg);z-index:2}.p1 span{background:var(--andy)}
+.p2{width:47%;right:2%;top:2%;transform:rotate(5deg);z-index:3}.p2 span{background:var(--sor)}
+.p3{width:34%;left:33%;top:20%;transform:rotate(1deg);z-index:1}
+.album:hover .p1{transform:rotate(-9deg) translateX(-6px)}.album:hover .p2{transform:rotate(8deg) translateX(6px)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.album{width:min(92%,460px)}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kicker"><b>安迪哥</b> × <i>SoR Friends</i>・2027 年月曆合輯</p>
+      <h1 class="serif">2027 月曆合輯<small>兩套月曆，陪你走過同一年</small></h1>
+      <p class="lead">安迪哥的新年桌布、年曆與月曆，加上 SoR Friends 的台北四季月曆，一頁收齊，還能逐月並排比較。</p>
+      <div class="cta">
+        <a class="btn btn-a" href="#andy">安迪哥系列</a>
+        <a class="btn btn-s" href="#sor">SoR Friends 系列</a>
+        <a class="btn btn-c" href="#compare">每月對照</a>
+      </div>
+      <ul class="facts"><li><b>33</b>張原圖</li><li><b>20</b>安迪哥</li><li><b>13</b>SoR Friends</li><li><b>已核對</b>2027 公曆</li></ul>
+      <p class="count" id="count"></p>
+    </div>
+    <div class="album" aria-label="兩套月曆封面">
+      <button class="print p1" data-k="andy-w0" aria-label="放大預覽 安迪哥 迎向晨光"><img alt="安迪哥 2027 新年桌布" data-k="andy-w0"><span>安迪哥</span></button>
+      <button class="print p2" data-k="sor-c" aria-label="放大預覽 SoR Friends 封面"><img alt="SoR Friends 2027 月曆封面" data-k="sor-c"><span>SoR Friends</span></button>
+    </div>
+  </div>
+</header>
+
+<style>
+nav.top{position:sticky;top:0;z-index:20;background:#fbf4e8f0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:4px;padding-top:8px;padding-bottom:8px;overflow-x:auto;scrollbar-width:none}
+nav.top .wrap::-webkit-scrollbar{display:none}
+.brand{margin-right:auto;font-weight:900;white-space:nowrap;padding-right:12px}
+nav.top a{white-space:nowrap;text-decoration:none;font-weight:700;font-size:15px;padding:0 14px;border-radius:99px;min-height:40px;display:inline-flex;align-items:center}
+nav.top a:hover{background:var(--paper)}
+nav.top a.on{background:var(--ink);color:#fff}
+@media(max-width:720px){.brand{display:none}nav.top .wrap{justify-content:space-between;gap:2px}nav.top a{flex:1;justify-content:center;padding:0 4px;font-size:14px}}
+@media(max-width:420px){nav.top .lg{display:none}}
+</style>
+<nav class="top" aria-label="頁面導覽"><div class="wrap">
+  <span class="brand serif">2027 月曆合輯</span>
+  <a href="#andy">安迪哥</a><a href="#sor">SoR<span class="lg">&nbsp;Friends</span></a><a href="#compare"><span class="lg">每月</span>對照</a><a href="#year"><span class="lg">全年</span>速覽</a><a href="#guide"><span class="lg">使用</span>說明</a>
+</div></nav>
+
+<style>
+main section.series{padding:clamp(48px,6vw,76px) 0 0}
+.shead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.shead h2{font-size:clamp(30px,4vw,42px);line-height:1.1;margin:0;font-weight:900}
+.tag{font-size:13px;font-weight:800;color:#fff;border-radius:99px;padding:5px 12px;background:var(--c)}
+.sdesc{margin:0 0 10px;color:var(--muted);max-width:66ch}
+.sub{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px 16px;margin:34px 0 16px;padding-top:18px;border-top:1px dashed var(--line)}
+.sub h3{font-size:22px;margin:0}
+.sub p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.pill{font-size:13px;font-weight:700;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:5px 12px;white-space:nowrap}
+.note{display:flex;gap:8px;background:#fff3cf;border:1px solid #f2dc9a;border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{position:relative;background:var(--paper);border-radius:var(--r);padding:10px 10px 14px;box-shadow:var(--sh);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 2px 4px #4a2f1d14,0 18px 36px #4a2f1d22}
+.ph{position:relative;display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:#f3e8d6}
+.ph img{display:block;width:100%;aspect-ratio:2/3;object-fit:contain;transition:transform .4s}
+.card:hover .ph img{transform:scale(1.025)}
+.mb{position:absolute;left:10px;top:10px;background:var(--ac);color:#fff;border-radius:10px;padding:6px 10px 5px;text-align:center;line-height:1;box-shadow:0 4px 10px #0003}
+.mb b{display:block;font-size:20px}.mb small{font-size:11px;font-weight:700}
+.now{position:absolute;right:10px;top:10px;background:#ffcf4a;color:var(--ink);font-size:12px;font-weight:900;border-radius:99px;padding:4px 10px}
+.card h4{font-size:17px;line-height:1.35;margin:12px 4px 2px}
+.en{font-size:13px;font-style:italic;color:var(--ac);margin:0 4px 4px;font-weight:600}
+.meta{font-size:13px;color:var(--muted);margin:0 4px 12px;flex:1}
+.nw{white-space:nowrap}
+.feat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center;background:var(--paper);border-radius:var(--r);padding:clamp(12px,2.5vw,24px);box-shadow:var(--sh);margin-bottom:20px}
+.feat h4{font-size:24px;margin:0 0 8px}.feat .meta{margin:0 0 16px}.feat .acts{max-width:340px}
+@media(max-width:640px){.feat{grid-template-columns:1fr}.feat .ph{max-width:320px;width:100%;margin:0 auto}.feat h4{font-size:19px}}
+.acts{display:grid;grid-template-columns:1fr auto;gap:8px}
+.dl{min-height:44px;border:0;border-radius:11px;background:var(--c,var(--sor));color:#fff;font-weight:800;padding:0 10px;transition:filter .15s}
+.dl:hover{filter:brightness(.9)}
+.pv{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:0 14px;font-weight:700}
+.pv:hover{border-color:var(--ink)}
+#andy{--c:var(--andy)}#sor{--c:var(--sor)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid,.grid.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:7px 7px 10px;border-radius:14px}.card h4{font-size:15px;margin-top:10px}.en{font-size:12px}.meta{font-size:12px;margin-bottom:8px}.acts{grid-template-columns:1fr}.pv{display:none}.mb b{font-size:17px}}
+</style>
+<main class="wrap">
+  <section class="series" id="andy">
+    <div class="shead"><h2 class="serif">安迪哥系列</h2><span class="tag" style="--c:var(--andy)">20 張</span></div>
+    <p class="sdesc">新的一年，一起走向更好的自己！學習、探索、成長、善意——安迪哥陪你每一天。</p>
+    <div class="sub"><div><h3>新年桌布</h3><p>直式 2:3，最適合手機鎖定畫面。</p></div><span class="pill">4 款・1024 × 1536</span></div>
+    <div class="grid g4" id="g-aw"></div>
+    <div class="sub"><div><h3>全年年曆</h3><p>一張看完整年，適合貼在書桌、冰箱或布告欄。</p></div><span class="pill">4 款・2048 × 3072・適合列印</span></div>
+    <p class="note"><span aria-hidden="true">📅</span><span>星期日紅色、星期六藍色；年曆未標註農曆及國定假日。</span></p>
+    <div class="grid g4" id="g-ay"></div>
+    <div class="sub"><div><h3>每月陪伴月曆</h3><p>十二個月份，十二份成長的祝福。</p></div><span class="pill">12 款・1248 × 1872</span></div>
+    <div class="grid" id="g-am"></div>
+  </section>
+
+  <section class="series" id="sor">
+    <div class="shead"><h2 class="serif">SoR Friends 系列</h2><span class="tag" style="--c:var(--sor)">13 張</span></div>
+    <p class="sdesc">For you, For me, ForMosa. 從台北的夜景、春天的櫻花，到秋天的楓紅與冬日的暖陽，十二個月都有好朋友作伴。</p>
+    <div class="sub"><div><h3>封面與十二個月</h3><p>封面與 1、3–7、9 月為 A4 比例；2、8、10–12 月為 2:3 比例。</p></div><span class="pill">13 張・PNG 原圖</span></div>
+    <div class="feat" id="g-sc"></div>
+    <div class="grid" id="g-s"></div>
+  </section>
+</main>
+
+<style>
+#compare{padding:clamp(52px,7vw,84px) 0 0}
+.chead h2{font-size:clamp(30px,4vw,42px);line-height:1.1;margin:0 0 6px;font-weight:900}
+.chead p{margin:0 0 18px;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{min-width:58px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-weight:800}
+.tabs button:hover{border-color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,32px);background:var(--paper);border-radius:var(--r);padding:clamp(12px,2.5vw,28px);box-shadow:var(--sh)}
+.side{display:flex;flex-direction:column}
+.side .lab{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-weight:800}
+.side .lab i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.side .ph img{aspect-ratio:2/3}
+.side h4{font-size:20px;margin:12px 0 2px}
+.side .meta{margin:0 0 12px}
+.side .acts{max-width:360px}
+@media(max-width:640px){.pair{gap:10px;padding:10px}.side h4{font-size:15px}.side .meta{font-size:12px}.side .acts{grid-template-columns:1fr}.side .pv{display:none}.side .lab{font-size:13px}}
+</style>
+<section class="wrap" id="compare">
+  <div class="chead"><h2 class="serif">每月對照</h2><p>選一個月份，兩套月曆並排看，挑你喜歡的那一張。</p></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="選擇月份"></div>
+  <div class="pair" id="pair" role="tabpanel"></div>
+</section>
+
+<style>
+.band{margin-top:clamp(52px,7vw,84px);background:linear-gradient(180deg,var(--dusk),#1d1b33);color:#f6eee2;padding:clamp(40px,6vw,72px) 0}
+.band h2{font-size:clamp(30px,4vw,42px);line-height:1.1;margin:0 0 6px;font-weight:900}
+.band .lead2{color:#cfc5d9;margin:0 0 20px}
+.year{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mini{background:var(--dusk2);border:1px solid #ffffff14;border-radius:14px;padding:12px 12px 10px;text-align:left;color:inherit;transition:background .15s,transform .15s}
+.mini:hover{background:#403b62;transform:translateY(-2px)}
+.mini h4{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:baseline}
+.mini h4 span{font-size:12px;color:#b9aecb;font-weight:600}
+.mini table{width:100%;border-collapse:collapse;font-size:12.5px;text-align:center;font-variant-numeric:tabular-nums}
+.mini th{font-weight:700;color:#b9aecb;padding-bottom:3px}
+.mini td{padding:2px 0;height:21px}
+.mini .su{color:#ff9aa6}.mini .sa{color:#9cc4ff}
+.mini .td{background:#ffcf4a;color:var(--dusk);border-radius:6px;font-weight:900}
+.band .fine{margin:18px 0 0;font-size:14px;color:#cfc5d9}
+@media(max-width:1000px){.year{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.year{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mini{padding:10px 8px 8px}.mini table{font-size:11.5px}.mini td{height:19px}}
+</style>
+<section class="band" id="year">
+  <div class="wrap">
+    <h2 class="serif">2027 全年速覽</h2>
+    <p class="lead2">紅色為星期日、藍色為星期六；點任一個月份，就跳到「每月對照」看兩套月曆。</p>
+    <div class="year" id="yearGrid"></div>
+    <p class="fine">核對結果：兩套共 24 張月曆，每月 1 日的星期與天數皆與 2027 年公曆相符。本頁不含農曆與國定假日。</p>
+  </div>
+</section>
+
+<style>
+#guide{padding:clamp(48px,6vw,72px) 0 0}
+#guide h2{font-size:clamp(30px,4vw,42px);line-height:1.1;margin:0 0 6px;font-weight:900}
+#guide>p{margin:0 0 20px;color:var(--muted)}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tip{background:var(--paper);border-radius:var(--r);padding:22px;box-shadow:var(--sh);border-top:4px solid var(--c)}
+.tip h3{margin:0 0 6px;font-size:18px}
+.tip p{margin:0;color:var(--muted);font-size:15px}
+@media(max-width:860px){.tips{grid-template-columns:1fr}}
+footer{margin-top:clamp(56px,7vw,88px);background:var(--ink);color:#f6ece0;text-align:center;padding:44px 20px}
+footer .q{font-size:clamp(20px,3vw,26px);margin:0;font-weight:900}
+footer .s{color:#e8c38f;font-style:italic;margin:6px 0 14px}
+footer small{color:#cdb8a5}
+footer a{display:inline-block;margin-top:14px;color:#fff;text-decoration:none;border:1px solid #ffffff40;border-radius:99px;padding:7px 18px;font-size:14px}
+</style>
+<section class="wrap" id="guide">
+  <h2 class="serif">使用說明</h2>
+  <p>按「下載原圖」即以原始檔名存成高解析圖檔；所有圖片都可免費下載。</p>
+  <div class="tips">
+    <div class="tip" style="--c:var(--andy)"><h3>手機</h3><p>點圖片放大，左右滑動可在 33 張之間切換；長按圖片即可存到相簿。2:3 比例的桌布與月曆最適合當鎖定畫面。</p></div>
+    <div class="tip" style="--c:#3b6fb4"><h3>電腦</h3><p>按「下載原圖」即以原始檔名存檔；點圖片放大後，用 ← → 鍵在兩套之間逐張瀏覽、Esc 關閉。</p></div>
+    <div class="tip" style="--c:var(--sor)"><h3>列印</h3><p>安迪哥年曆（2048 × 3072）解析度最高，適合 A4 直式；SoR Friends 的封面與 1、3–7、9 月本身就是 A4 比例。2:3 比例的月份適合 4×6 相片或 A5 加白邊。</p></div>
+  </div>
+</section>
+
+<footer>
+  <p class="q serif">每一個平凡的日子，都在醞釀不平凡的未來。</p>
+  <p class="s">Small Steps, Big Changes.　For you, For me, ForMosa.</p>
+  <small>2027 月曆合輯・安迪哥 20 張 × SoR Friends 13 張・33 張高解析原圖免費下載</small><br>
+  <a href="#top">回到頂端 ↑</a>
+</footer>
+
+<style>
+dialog{width:min(920px,96vw);max-height:96vh;border:0;border-radius:20px;padding:0;background:#1d1726;color:#fff;overflow:hidden}
+dialog::backdrop{background:#140f1ce8}
+.lb-top,.lb-bot{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.lb-top{border-bottom:1px solid #ffffff14}.lb-bot{border-top:1px solid #ffffff14;flex-wrap:wrap}
+.lb-top h3{margin:0;font-size:16px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-top .sr{font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px;background:var(--c);color:#fff;white-space:nowrap}
+.lb-n{font-size:13px;color:#cbbdd8;font-variant-numeric:tabular-nums}
+.lb-x{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1c;color:#fff;font-size:22px}
+.lb-st{position:relative;display:grid;place-items:center;padding:12px;background:#150f1c}
+.lb-st img{display:block;max-width:100%;max-height:calc(96vh - 200px);object-fit:contain;border-radius:6px}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:#ffffffe0;color:var(--ink);font-size:22px;font-weight:900;box-shadow:0 6px 16px #0006}
+.lb-p{left:12px}.lb-nx{right:12px}
+.lb-meta{flex:1;font-size:13px;color:#cbbdd8;min-width:180px;overflow-wrap:anywhere}
+.lb-bot .dl{padding:0 22px}
+.lb-hint{width:100%;font-size:12px;color:#9e8fae}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:99;background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:11px 18px;border-radius:12px;box-shadow:0 10px 24px #0004;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:640px){.lb-st img{max-height:calc(96vh - 236px)}.lb-meta{width:100%;flex:none}.lb-bot .dl{flex:1}.lb-nav{width:40px;height:40px;font-size:18px}.lb-p{left:6px}.lb-nx{right:6px}.hd{display:none}.lb-top .sr{display:none}}
+</style>
+<dialog id="viewer" aria-label="圖片預覽">
+  <div class="lb-top"><span class="sr" id="lbS"></span><h3 id="lbT"></h3><span class="lb-n" id="lbN"></span><button class="lb-x" id="lbX" aria-label="關閉">×</button></div>
+  <div class="lb-st" id="lbStage"><img id="big" alt=""><button class="lb-nav lb-p" id="lbP" aria-label="上一張">‹</button><button class="lb-nav lb-nx" id="lbNx" aria-label="下一張">›</button></div>
+  <div class="lb-bot"><div class="lb-meta" id="lbM"></div><button class="dl" id="lbD">下載原圖</button><div class="lb-hint">手機：長按圖片可儲存・左右滑動切換<span class="hd">　｜　電腦：← → 切換、Esc 關閉</span></div></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>const MODE="web";const images=[{"key": "andy-w0", "series": "andy", "group": "aw", "month": 0, "name": "AndyGo_2027_01.png", "mime": "image/png", "path": "full/andy/AndyGo_2027_01.png", "thumb": "thumbs/andy/t00.jpg", "title": "安迪哥 迎向晨光", "theme": "迎向晨光", "en": "", "ac": "#c23b6c", "w": 1024, "h": 1536, "bytes": 2823065}, {"key": "andy-w1", "series": "andy", "group": "aw", "month": 0, "name": "AndyGo_2027_02.jpg", "mime": "image/jpeg", "path": "full/andy/AndyGo_2027_02.jpg", "thumb": "thumbs/andy/t01.jpg", "title": "安迪哥 一起看見希望", "theme": "一起看見希望", "en": "", "ac": "#c23b6c", "w": 1024, "h": 1536, "bytes": 776283}, {"key": "andy-w2", "series": "andy", "group": "aw", "month": 0, "name": "AndyGo_2027_03.jpg", "mime": "image/jpeg", "path": "full/andy/AndyGo_2027_03.jpg", "thumb": "thumbs/andy/t02.jpg", "title": "安迪哥 並肩走向未來", "theme": "並肩走向未來", "en": "", "ac": "#c23b6c", "w": 1024, "h": 1536, "bytes": 832263}, {"key": "andy-w3", "series": "andy", "group": "aw", "month": 0, "name": "AndyGo_2027_04.png", "mime": "image/png", "path": "full/andy/AndyGo_2027_04.png", "thumb": "thumbs/andy/t03.jpg", "title": "安迪哥 勇敢追夢", "theme": "勇敢追夢", "en": "", "ac": "#c23b6c", "w": 1024, "h": 1536, "bytes": 3023575}, {"key": "andy-y0", "series": "andy", "group": "ay", "month": 0, "name": "AndyGo_2027_05.png", "mime": "image/png", "path": "full/andy/AndyGo_2027_05.png", "thumb": "thumbs/andy/t04.jpg", "title": "安迪哥 安迪哥四季年曆 A", "theme": "安迪哥四季年曆 A", "en": "", "ac": "#c23b6c", "w": 2048, "h": 3072, "bytes": 7150769}, {"key": "andy-y1", "series": "andy", "group": "ay", "month": 0, "name": "AndyGo_2027_06.png", "mime": "image/png", "path": "full/andy/AndyGo_2027_06.png", "thumb": "thumbs/andy/t05.jpg", "title": "安迪哥 安迪哥四季年曆 B", "theme": "安迪哥四季年曆 B", "en": "", "ac": "#c23b6c", "w": 2048, "h": 3072, "bytes": 4250435}, {"key": "andy-y2", "series": "andy", "group": "ay", "month": 0, "name": "AndyGo_2027_07.png", "mime": "image/png", "path": "full/andy/AndyGo_2027_07.png", "thumb": "thumbs/andy/t06.jpg", "title": "安迪哥 女孩陪伴年曆", "theme": "女孩陪伴年曆", "en": "", "ac": "#c23b6c", "w": 2048, "h": 3072, "bytes": 7657272}, {"key": "andy-y3", "series": "andy", "group": "ay", "month": 0, "name": "AndyGo_2027_08.png", "mime": "image/png", "path": "full/andy/AndyGo_2027_08.png", "thumb": "thumbs/andy/t07.jpg", "title": "安迪哥 男孩陪伴年曆", "theme": "男孩陪伴年曆", "en": "", "ac": "#c23b6c", "w": 2048, "h": 3072, "bytes": 7811996}, {"key": "andy-m1", "series": "andy", "group": "am", "month": 1, "name": "AndyGo_2027_Month_01.png", "mime": "image/png", "path": "full/andy/AndyGo_2027_Month_01.png", "thumb": "thumbs/andy/t08.jpg", "title": "安迪哥 1月｜新的開始", "theme": "新的開始", "en": "", "ac": "#d24052", "w": 1248, "h": 1872, "bytes": 2264004}, {"key": "andy-m2", "series": "andy", "group": "am", "month": 2, "name": "AndyGo_2027_Month_02.png", "mime": "image/png", "path": "full/andy/AndyGo_2027_Month_02.png", "thumb": "thumbs/andy/t09.jpg", "title": "安迪哥 2月｜傳遞溫暖", "theme": "傳遞溫暖", "en": "", "ac": "#d24052", "w": 1248, "h": 1872, "bytes": 2418703}, {"key": "andy-m3", "series": "andy", "group": "am", "month": 3, "name": "AndyGo_2027_Month_03.png", "mime": "image/png", "path": "full/andy/AndyGo_2027_Month_03.png", "thumb": "thumbs/andy/t10.jpg", "title": "安迪哥 3月｜好奇探索", "theme": "好奇探索", "en": "", "ac": "#4f9d55", "w": 1248, "h": 1872, "bytes": 2339946}, {"key": "andy-m4", "series": "andy", "group": "am", "month": 4, "name": "AndyGo_2027_Month_04.png", "mime": "image/png", "path": "full/andy/AndyGo_2027_Month_04.png", "thumb": "thumbs/andy/t11.jpg", "title": "安迪哥 4月｜種下希望", "theme": "種下希望", "en": "", "ac": "#4f9d55", "w": 1248, "h": 1872, "bytes": 2408112}, {"key": "andy-m5", "series": "andy", "group": "am", "month": 5, "name": "AndyGo_2027_Month_05.png", "mime": "image/png", "path": "full/andy/AndyGo_2027_Month_05.png", "thumb": "thumbs/andy/t12.jpg", "title": "安迪哥 5月｜努力綻放", "theme": "努力綻放", "en": "", "ac": "#4f9d55", "w": 1248, "h": 1872, "bytes": 2589491}, {"key": "andy-m6", "series": "andy", "group": "am", "month": 6, "name": "AndyGo_2027_Month_06.png", "mime": "image/png", "path": "full/andy/AndyGo_2027_Month_06.png", "thumb": "thumbs/andy/t13.jpg", "title": "安迪哥 6月｜雨後彩虹", "theme": "雨後彩虹", "en": "", "ac": "#2f8fcc", "w": 1248, "h": 1872, "bytes": 2460973}, {"key": "andy-m7", "series": "andy", "group": "am", "month": 7, "name": "AndyGo_2027_Month_07.png", "mime": "image/png", "path": "full/andy/AndyGo_2027_Month_07.png", "thumb": "thumbs/andy/t14.jpg", "title": "安迪哥 7月｜盛夏熱情", "theme": "盛夏熱情", "en": "", "ac": "#2f8fcc", "w": 1248, "h": 1872, "bytes": 2570658}, {"key": "andy-m8", "series": "andy", "group": "am", "month": 8, "name": "AndyGo_2027_Month_08.png", "mime": "image/png", "path": "full/andy/AndyGo_2027_Month_08.png", "thumb": "thumbs/andy/t15.jpg", "title": "安迪哥 8月｜擁抱陽光", "theme": "擁抱陽光", "en": "", "ac": "#2f8fcc", "w": 1248, "h": 1872, "bytes": 2566696}, {"key": "andy-m9", "series": "andy", "group": "am", "month": 9, "name": "AndyGo_2027_Month_09.png", "mime": "image/png", "path": "full/andy/AndyGo_2027_Month_09.png", "thumb": "thumbs/andy/t16.jpg", "title": "安迪哥 9月｜迎接新挑戰", "theme": "迎接新挑戰", "en": "", "ac": "#cf6a1c", "w": 1248, "h": 1872, "bytes": 2490695}, {"key": "andy-m10", "series": "andy", "group": "am", "month": 10, "name": "AndyGo_2027_Month_10.png", "mime": "image/png", "path": "full/andy/AndyGo_2027_Month_10.png", "thumb": "thumbs/andy/t17.jpg", "title": "安迪哥 10月｜勇敢探索", "theme": "勇敢探索", "en": "", "ac": "#cf6a1c", "w": 1248, "h": 1872, "bytes": 2655790}, {"key": "andy-m11", "series": "andy", "group": "am", "month": 11, "name": "AndyGo_2027_Month_11.png", "mime": "image/png", "path": "full/andy/AndyGo_2027_Month_11.png", "thumb": "thumbs/andy/t18.jpg", "title": "安迪哥 11月｜感恩陪伴", "theme": "感恩陪伴", "en": "", "ac": "#cf6a1c", "w": 1248, "h": 1872, "bytes": 2688624}, {"key": "andy-m12", "series": "andy", "group": "am", "month": 12, "name": "AndyGo_2027_Month_12.png", "mime": "image/png", "path": "full/andy/AndyGo_2027_Month_12.png", "thumb": "thumbs/andy/t19.jpg", "title": "安迪哥 12月｜用愛點亮寒冬", "theme": "用愛點亮寒冬", "en": "", "ac": "#d24052", "w": 1248, "h": 1872, "bytes": 2829750}, {"key": "sor-c", "series": "sor", "group": "sc", "month": 0, "name": "SoR_Friends_2027_Cover.png", "mime": "image/png", "path": "full/sor/SoR_Friends_2027_Cover.png", "thumb": "thumbs/sor/t00.jpg", "title": "SoR Friends 封面", "theme": "2027 月曆封面", "en": "SoR Friends 2027", "ac": "#4a2f1d", "w": 1055, "h": 1491, "bytes": 3615663}, {"key": "sor-m1", "series": "sor", "group": "sm", "month": 1, "name": "SoR_Friends_2027_01.png", "mime": "image/png", "path": "full/sor/SoR_Friends_2027_01.png", "thumb": "thumbs/sor/t01.jpg", "title": "SoR Friends 1 月｜點亮新年", "theme": "點亮新年", "en": "A Light for the New Year", "ac": "#3a4a78", "w": 1055, "h": 1491, "bytes": 2539670}, {"key": "sor-m2", "series": "sor", "group": "sm", "month": 2, "name": "SoR_Friends_2027_02.png", "mime": "image/png", "path": "full/sor/SoR_Friends_2027_02.png", "thumb": "thumbs/sor/t02.jpg", "title": "SoR Friends 2 月｜用學習灌溉夢想", "theme": "用學習灌溉夢想", "en": "Learn, Grow, and Bloom in Spring!", "ac": "#cf5f82", "w": 1024, "h": 1536, "bytes": 2156932}, {"key": "sor-m3", "series": "sor", "group": "sm", "month": 3, "name": "SoR_Friends_2027_03.png", "mime": "image/png", "path": "full/sor/SoR_Friends_2027_03.png", "thumb": "thumbs/sor/t03.jpg", "title": "SoR Friends 3 月｜好朋友永遠在一起", "theme": "好朋友永遠在一起", "en": "Best Friends Always!", "ac": "#c4566e", "w": 1055, "h": 1491, "bytes": 2935281}, {"key": "sor-m4", "series": "sor", "group": "sm", "month": 4, "name": "SoR_Friends_2027_04.png", "mime": "image/png", "path": "full/sor/SoR_Friends_2027_04.png", "thumb": "thumbs/sor/t04.jpg", "title": "SoR Friends 4 月｜月光下的三色夥伴", "theme": "月光下的三色夥伴", "en": "Under the Moonlight", "ac": "#5b4f8f", "w": 1055, "h": 1491, "bytes": 2353968}, {"key": "sor-m5", "series": "sor", "group": "sm", "month": 5, "name": "SoR_Friends_2027_05.png", "mime": "image/png", "path": "full/sor/SoR_Friends_2027_05.png", "thumb": "thumbs/sor/t05.jpg", "title": "SoR Friends 5 月｜書香裡的棋局", "theme": "書香裡的棋局", "en": "Books & Games", "ac": "#a8693a", "w": 1055, "h": 1491, "bytes": 2696191}, {"key": "sor-m6", "series": "sor", "group": "sm", "month": 6, "name": "SoR_Friends_2027_06.png", "mime": "image/png", "path": "full/sor/SoR_Friends_2027_06.png", "thumb": "thumbs/sor/t06.jpg", "title": "SoR Friends 6 月｜一起去探險", "theme": "一起去探險", "en": "SoR Friends Exploring", "ac": "#6b56a6", "w": 1055, "h": 1491, "bytes": 2892773}, {"key": "sor-m7", "series": "sor", "group": "sm", "month": 7, "name": "SoR_Friends_2027_07.png", "mime": "image/png", "path": "full/sor/SoR_Friends_2027_07.png", "thumb": "thumbs/sor/t07.jpg", "title": "SoR Friends 7 月｜夏日野餐", "theme": "夏日野餐", "en": "Summer Picnic", "ac": "#2f86c0", "w": 1055, "h": 1491, "bytes": 2950554}, {"key": "sor-m8", "series": "sor", "group": "sm", "month": 8, "name": "SoR_Friends_2027_08.png", "mime": "image/png", "path": "full/sor/SoR_Friends_2027_08.png", "thumb": "thumbs/sor/t08.jpg", "title": "SoR Friends 8 月｜擁抱陽光", "theme": "擁抱陽光", "en": "Sunny Days, Brighter You!", "ac": "#1f78b0", "w": 1024, "h": 1536, "bytes": 2458279}, {"key": "sor-m9", "series": "sor", "group": "sm", "month": 9, "name": "SoR_Friends_2027_09.png", "mime": "image/png", "path": "full/sor/SoR_Friends_2027_09.png", "thumb": "thumbs/sor/t09.jpg", "title": "SoR Friends 9 月｜翻開新學期", "theme": "翻開新學期", "en": "Back to Books", "ac": "#7a4f86", "w": 1055, "h": 1491, "bytes": 2877854}, {"key": "sor-m10", "series": "sor", "group": "sm", "month": 10, "name": "SoR_Friends_2027_10.png", "mime": "image/png", "path": "full/sor/SoR_Friends_2027_10.png", "thumb": "thumbs/sor/t10.jpg", "title": "SoR Friends 10 月｜勇敢探索", "theme": "勇敢探索", "en": "Be Brave, Be Curious!", "ac": "#c4542a", "w": 1024, "h": 1536, "bytes": 3324773}, {"key": "sor-m11", "series": "sor", "group": "sm", "month": 11, "name": "SoR_Friends_2027_11.png", "mime": "image/png", "path": "full/sor/SoR_Friends_2027_11.png", "thumb": "thumbs/sor/t11.jpg", "title": "SoR Friends 11 月｜成為更喜歡的自己", "theme": "成為更喜歡的自己", "en": "Keep Learning", "ac": "#b8861a", "w": 1024, "h": 1536, "bytes": 2716374}, {"key": "sor-m12", "series": "sor", "group": "sm", "month": 12, "name": "SoR_Friends_2027_12.png", "mime": "image/png", "path": "full/sor/SoR_Friends_2027_12.png", "thumb": "thumbs/sor/t12.jpg", "title": "SoR Friends 12 月｜懷抱感恩與愛", "theme": "懷抱感恩與愛", "en": "Gratitude & Love", "ac": "#b4322f", "w": 1024, "h": 1536, "bytes": 3014360}];</script>
+<script>
+{
+const EN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const SER={andy:{n:"安迪哥",c:"var(--andy)"},sor:{n:"SoR Friends",c:"var(--sor)"}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MB=i=>(images[i].bytes/1048576).toFixed(1)+" MB";
+const ext=i=>images[i].name.split(".").pop().toUpperCase();
+const byKey={};images.forEach((x,i)=>byKey[x.key]=i);
+const today=new Date(),isY=today.getFullYear()===2027,curM=today.getMonth()+1;
+
+document.querySelectorAll("img[data-k]").forEach(im=>{im.src=images[byKey[im.dataset.k]].thumb});
+document.querySelectorAll(".print").forEach(b=>b.onclick=()=>open(byKey[b.dataset.k]));
+
+const acts=i=>'<div class="acts"><button class="dl" data-dl="'+i+'">下載原圖</button><button class="pv" data-pv="'+i+'" aria-label="放大預覽 '+esc(images[i].title)+'">預覽</button></div>';
+function card(i){
+  const x=images[i],m=x.month;
+  return '<article class="card" style="--ac:'+x.ac+'"'+(m?' id="'+x.series+'-m'+m+'"':'')+'><button class="ph" data-pv="'+i+'" aria-label="放大預覽 '+esc(x.title)+'">'+
+    (m?'<span class="mb"><b>'+m+'月</b><small>'+EN[m-1]+'</small></span>':'')+(m&&isY&&m===curM?'<span class="now">本月</span>':'')+
+    '<img src="'+x.thumb+'" alt="'+esc(x.title)+'" loading="lazy" decoding="async"></button>'+
+    '<h4>'+esc(x.theme)+'</h4>'+(x.en?'<p class="en">'+esc(x.en)+'</p>':'')+
+    '<p class="meta"><span class="nw">'+x.w+' × '+x.h+'</span>・<span class="nw">'+ext(i)+'・'+MB(i)+'</span></p>'+acts(i)+'</article>';
+}
+const fill=(id,f)=>{$(id).innerHTML=images.map((x,i)=>f(x)?card(i):"").join("")};
+fill("g-aw",x=>x.group==="aw");fill("g-ay",x=>x.group==="ay");fill("g-am",x=>x.group==="am");fill("g-s",x=>x.group==="sm");
+{const i=byKey["sor-c"],x=images[i];$("g-sc").innerHTML='<button class="ph" data-pv="'+i+'" aria-label="放大預覽 SoR Friends 封面"><img src="'+x.thumb+'" alt="SoR Friends 2027 月曆封面" style="aspect-ratio:auto"></button><div><h4 class="serif">2027 月曆・SoR Friends 封面</h4><p class="meta">四張生活照拼貼的年度封面，適合印成桌曆第一頁。<br>'+x.w+' × '+x.h+'・PNG・'+MB(i)+'</p>'+acts(i)+'</div>'}
+
+// compare
+let sel=isY?curM:1;
+$("tabs").innerHTML=Array.from({length:12},(_,k)=>'<button role="tab" data-m="'+(k+1)+'">'+(k+1)+'月</button>').join("");
+function side(i){const x=images[i];return '<div class="side" style="--c:'+SER[x.series].c+';--ac:'+x.ac+'"><p class="lab"><i></i>'+SER[x.series].n+'</p><button class="ph" data-pv="'+i+'" aria-label="放大預覽 '+esc(x.title)+'"><img src="'+x.thumb+'" alt="'+esc(x.title)+'"></button><h4>'+esc(x.theme)+'</h4><p class="meta">'+x.w+' × '+x.h+'・'+MB(i)+'</p>'+acts(i)+'</div>'}
+function pick(m){sel=m;document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.m===m));$("pair").innerHTML=side(byKey["andy-m"+m])+side(byKey["sor-m"+m]);$("pair").setAttribute("aria-label",m+" 月對照")}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.m)});
+pick(sel);
+
+// year
+let y="";
+for(let m=1;m<=12;m++){
+  const first=new Date(2027,m-1,1).getDay(),n=new Date(2027,m,0).getDate();let r="<tr>",c=0;
+  for(let k=0;k<first;k++){r+="<td></td>";c++}
+  for(let d=1;d<=n;d++){const w=(first+d-1)%7,t=isY&&m===curM&&d===today.getDate();r+='<td class="'+(w===0?"su":w===6?"sa":"")+(t?" td":"")+'">'+d+"</td>";if(++c%7===0&&d<n)r+="</tr><tr>"}
+  while(c%7){r+="<td></td>";c++}
+  y+='<button class="mini" data-cm="'+m+'" aria-label="'+m+' 月兩套對照"><h4>'+m+' 月 <span>'+EN[m-1]+'・'+n+' 天</span></h4><table><thead><tr><th class="su">日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th class="sa">六</th></tr></thead><tbody>'+r+"</tr></tbody></table></button>";
+}
+$("yearGrid").innerHTML=y;
+
+const cd=$("count");
+if(today<new Date(2027,0,1)){cd.textContent="距離 2027 年還有 "+Math.ceil((new Date(2027,0,1)-today)/864e5)+" 天，先把 1 月存起來吧！"}
+else if(isY){cd.innerHTML='現在是 2027 年 '+curM+' 月　<a href="#compare">看本月兩套對照 →</a>'}
+
+// viewer + downloads
+const viewer=$("viewer"),big=$("big"),toastEl=$("toast");let cur=0,tt=0,blobUrl=null,dlcap=null;
+function toast(m){const host=viewer.open?viewer:document.body;if(toastEl.parentNode!==host)host.append(toastEl);toastEl.textContent=m;toastEl.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove("show"),3200)}
+function blobOf(i){const x=images[i],b=atob(x.data),a=new Uint8Array(b.length);for(let k=0;k<b.length;k++)a[k]=b.charCodeAt(k);return new Blob([a],{type:x.mime})}
+function fullUrl(i){if(MODE!=="file")return images[i].path;if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(blobOf(i));return blobUrl}
+if(MODE==="site"){try{if(window.claude&&claude.use)claude.use("downloads").then(d=>{dlcap=d}).catch(()=>{})}catch(e){}}
+async function save(i){
+  const nm=images[i].name;
+  if(MODE==="web"){const a=document.createElement("a");a.href=images[i].path;a.download=nm;document.body.append(a);a.click();a.remove();toast("開始下載 "+nm);return}
+  if(MODE!=="site"){const u=URL.createObjectURL(blobOf(i)),a=document.createElement("a");a.href=u;a.download=nm;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);return}
+  if(!dlcap){open(i);toast("這個檢視無法直接下載：請長按（手機）或按右鍵（電腦）圖片另存");return}
+  toast("準備 "+nm+"…");
+  try{const r=await fetch(images[i].path);if(!r.ok)throw{};await dlcap.save({filename:nm,data:await r.blob()});toast("已下載 "+nm)}
+  catch(e){if(e&&e.code==="declined")toast("已取消下載");else if(e&&e.code==="rate_limited")toast("下載視窗還開著，請稍候再試");else toast("下載未完成，請長按或按右鍵圖片另存")}
+}
+function show(i){
+  cur=(i+images.length)%images.length;const x=images[cur],idx=cur;
+  big.src=x.thumb;big.alt=x.title;
+  const u=fullUrl(idx),im=new Image();im.onload=()=>{if(cur===idx&&viewer.open)big.src=u};im.src=u;
+  const s=$("lbS");s.textContent=SER[x.series].n;s.style.setProperty("--c",SER[x.series].c);
+  $("lbT").textContent=x.title;$("lbN").textContent=(cur+1)+" / "+images.length;
+  $("lbM").textContent=x.name+"・"+x.w+" × "+x.h+"・"+MB(cur);
+  $("lbD").style.setProperty("--c",SER[x.series].c);
+}
+function open(i){show(i);if(!viewer.open)viewer.showModal()}
+document.addEventListener("click",e=>{
+  const d=e.target.closest("[data-dl]"),p=e.target.closest("[data-pv]"),c=e.target.closest("[data-cm]");
+  if(d)save(+d.dataset.dl);else if(p)open(+p.dataset.pv);else if(c){pick(+c.dataset.cm);$("compare").scrollIntoView()}
+});
+$("lbP").onclick=()=>show(cur-1);$("lbNx").onclick=()=>show(cur+1);$("lbX").onclick=()=>viewer.close();$("lbD").onclick=()=>save(cur);
+viewer.addEventListener("close",()=>{big.removeAttribute("src");if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}});
+viewer.addEventListener("click",e=>{if(e.target===viewer)viewer.close()});
+viewer.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")show(cur-1);else if(e.key==="ArrowRight")show(cur+1)});
+let sx=null;$("lbStage").addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+$("lbStage").addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));sx=null});
+
+const tabs=[...document.querySelectorAll("nav.top a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tabs.forEach(t=>t.classList.toggle("on",t.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+["andy","sor","compare","year","guide"].forEach(id=>io.observe($(id)));
+}
+</script>
+</body>
+</html>
