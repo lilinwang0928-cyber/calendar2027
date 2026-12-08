@@ -32,7 +32,17 @@ button,a,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .back:hover{color:var(--berry)}
 .top h1{font-size:clamp(28px,4.4vw,44px);line-height:1.1;margin:6px 0 4px;font-weight:900}
 .top p{margin:0;color:var(--muted);max-width:60ch}
-.ext{font-size:14px;font-weight:700;color:var(--teal)}
+.ext{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--teal)}
+.today{background:var(--paper);border-radius:16px;box-shadow:var(--sh);padding:12px 14px;min-width:300px;border-top:4px solid var(--berry)}
+.today .t1{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;font-weight:800;color:var(--muted)}
+.today .t1 em{font-style:normal;color:var(--berry);white-space:nowrap}
+.today .zh{font-size:17px;font-weight:900;margin:2px 0 6px}
+.today .ln{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:5px 0;border-top:1px dashed var(--line)}
+.today .ln span{font-size:15px;font-weight:800;line-height:1.3}
+.today .ln small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.today .ln button{flex:none;min-height:36px;border:0;border-radius:9px;padding:0 12px;font-weight:800;font-size:13px;color:#fff;background:var(--berry)}
+.today .ln button.uk{background:#3b6fb4}
+@media(max-width:600px){.today{min-width:0;width:100%}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -41,8 +51,9 @@ button,a,input,select{font:inherit;color:inherit}button{cursor:pointer}
       <h1 class="serif">日期英文練習站</h1>
       <p>月份、星期、日期、時間詞彙與句型：先聽、再說、錄下來聽自己。看到月曆，就說得出日期。</p>
     </div>
-    <a class="ext" href="https://sor-tone.web.app/" target="_blank" rel="noopener">英文口說一點通：查 SoR 注音積木 ↗</a>
+    <div class="today" id="today" aria-label="今天的日期"></div>
   </div>
+  <div class="wrap"><a class="ext" href="https://sor-tone.web.app/" target="_blank" rel="noopener">英文口說一點通：查 SoR 注音積木 ↗</a></div>
 </header>
 
 <style>
@@ -456,6 +467,22 @@ function setMode(m){mode=m;store.set("dateVoice",m);vbtn.forEach(b=>b.setAttribu
 vbtn.forEach(b=>b.onclick=()=>{stopAll();setMode(b.dataset.voice);toast(b.dataset.voice==="kk"?"Kokoro AI 錄音（美式女聲；英式日期唸法為英式女聲）":"已切換為"+b.textContent+"（瀏覽器語音）")});
 setMode(mode);
 $("mset").onclick=()=>{const r=document.querySelector(".row1");const o=r.classList.toggle("open");$("mset").setAttribute("aria-expanded",o);$("mset").textContent=o?"收合":"設定"};
+function yearWords(y){const one=["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],ten=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  const two=n=>n<20?one[n]:ten[Math.floor(n/10)]+(n%10?"-"+one[n%10]:"");const a=Math.floor(y/100),b=y%100;
+  if(y>=2000&&y<2010)return "two thousand"+(b?" and "+one[b]:"");return two(a)+" "+(b===0?"hundred":b<10?"oh "+one[b]:two(b))}
+const ZHW=["日","一","二","三","四","五","六"],VN={us:"美式英文",uk:"英式英文",kk:"Kokoro AI"};
+function renderToday(){
+  const n=new Date(),y=n.getFullYear(),m=n.getMonth(),d=n.getDate(),w=DOW[n.getDay()],yw=yearWords(y),o=ORD[d-1];
+  const mmdd=String(m+1).padStart(2,"0")+String(d).padStart(2,"0");
+  const kp=y===2027?"kd/":(y===2026&&m===11)?"kd26/":null;
+  const us=w+", "+MON[m]+" "+o+", "+yw,uk=w+", the "+o+" of "+MON[m]+", "+yw;
+  $("today").innerHTML='<div class="t1">今天 Today<em>語音：'+VN[mode]+'</em></div><div class="zh">'+y+' 年 '+(m+1)+' 月 '+d+' 日（星期'+ZHW[n.getDay()]+'）</div>'+
+    '<div class="ln"><span>'+w+', '+MON[m]+' '+d+', '+y+'<small>美式・'+MON[m]+' '+d+suf(d)+'</small></span><button data-say="'+esc(us)+'" data-lang="us"'+(kp?' data-k="'+kp+'us'+mmdd+'"':'')+'>聽美式</button></div>'+
+    '<div class="ln"><span>'+w+', '+d+' '+MON[m]+' '+y+'<small>英式・the '+d+suf(d)+' of '+MON[m]+'</small></span><button class="uk" data-say="'+esc(uk)+'" data-lang="uk"'+(kp?' data-k="'+kp+'uk'+mmdd+'"':'')+'>聽英式</button></div>';
+}
+renderToday();
+vbtn.forEach(b=>b.addEventListener("click",renderToday));
+setInterval(()=>{const k=new Date().toDateString();if(k!==renderToday.k){renderToday.k=k;renderToday()}},60000);renderToday.k=new Date().toDateString();
 $("speed").value=speed;$("spdOut").textContent=speed+"×";
 $("speed").oninput=e=>{speed=parseFloat(e.target.value);$("spdOut").textContent=speed+"×";store.set("dateSpeed",speed)};
 $("reload").onclick=()=>{stopAll();loadVoices();const u=pickVoice("us"),k=pickVoice("uk");toast("美式："+(u?u.name:"未找到")+"／英式："+(k?k.name:"未找到"))};
