@@ -83,6 +83,9 @@ nav.top a{white-space:nowrap;text-decoration:none;font-weight:700;font-size:15px
 nav.top a:hover{background:var(--paper)}
 nav.top a.on{background:var(--ink);color:#fff}
 @media(max-width:720px){.brand{display:none}nav.top .wrap{justify-content:space-between;gap:2px}nav.top a{flex:1;justify-content:center;padding:0 4px;font-size:14px}}
+.rf{flex:none;min-height:40px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:0 14px;font-weight:800;font-size:14px;white-space:nowrap;margin-left:6px}
+.rf:hover{border-color:var(--ink)}
+@media(max-width:720px){.rf{flex:none;padding:0 10px;margin-left:2px}}
 @media(max-width:420px){nav.top .lg{display:none}}
 @media(max-width:900px){nav.top .lg-only{display:none}}
 .promo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:center;background:linear-gradient(120deg,#fde3ec,#fff1d9);border-radius:var(--r);padding:clamp(18px,3vw,30px);box-shadow:var(--sh);margin-top:clamp(40px,6vw,64px)}
@@ -91,7 +94,7 @@ nav.top a.on{background:var(--ink);color:#fff}
 </style>
 <nav class="top" aria-label="頁面導覽"><div class="wrap">
   <span class="brand serif">2027 月曆合輯</span>
-  <a href="#andy">安迪哥</a><a href="#sor">SoR<span class="lg">&nbsp;Friends</span></a><a href="#compare"><span class="lg">每月</span>對照</a><a href="#year"><span class="lg">全年</span>速覽</a><a href="#guide"><span class="lg">使用</span>說明</a><a class="lg-only" href="practice.html">日期英文練習</a>
+  <a href="#andy">安迪哥</a><a href="#sor">SoR<span class="lg">&nbsp;Friends</span></a><a href="#compare"><span class="lg">每月</span>對照</a><a href="#year"><span class="lg">全年</span>速覽</a><a href="#guide"><span class="lg">使用</span>說明</a><a class="lg-only" href="practice.html">日期英文練習</a><button class="rf" type="button" onclick="location.reload()" title="重新整理頁面" aria-label="重新整理頁面">↻<span class="lg">&nbsp;重新整理</span></button>
 </div></nav>
 
 <style>
@@ -215,7 +218,22 @@ main section.series{padding:clamp(48px,6vw,76px) 0 0}
 @media(max-width:860px){.tips{grid-template-columns:1fr}}
 footer{margin-top:clamp(56px,7vw,88px);background:var(--ink);color:#f6ece0;text-align:center;padding:44px 20px}
 footer .q{font-size:clamp(20px,3vw,26px);margin:0;font-weight:900}
-footer .s{color:#e8c38f;font-style:italic;margin:6px 0 14px}
+footer .s{color:#e8c38f;font-style:italic;margin:0;font-size:clamp(18px,2.4vw,22px);font-weight:700}
+.qbox{max-width:760px;margin:0 auto 8px;text-align:left}
+.qtop{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ql{font-size:14px;font-weight:800;color:#e8c38f}
+.qseg{display:inline-flex;background:#ffffff14;border:1px solid #ffffff2a;border-radius:11px;padding:3px}
+.qseg button{border:0;background:none;color:#f6ece0;border-radius:8px;min-height:36px;padding:0 12px;font-weight:800;font-size:13.5px}
+.qseg button[aria-pressed=true]{background:#f6ece0;color:var(--ink)}
+.qline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:12px 0;border-top:1px solid #ffffff1f}
+.qc{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.qc button,.qall{min-height:38px;border:0;border-radius:10px;padding:0 12px;font-weight:800;font-size:13.5px;color:#fff;white-space:nowrap}
+.ql1{background:var(--andy)}.ql2{background:var(--sor)}.ql3{background:#2c8a82}.ql4{background:#6b56a6}
+.qc button:disabled{background:#ffffff1f;color:#ffffff66;cursor:not-allowed}
+.qc button.recing{background:#d63c3c;box-shadow:0 0 0 4px #d63c3c55}
+.qall{margin-top:6px;background:#f6ece0;color:var(--ink)}
+.qnote{font-size:12.5px;color:#cdb8a5;margin:10px 0 0}
+@media(max-width:640px){.qline{grid-template-columns:1fr}.qc{justify-content:flex-start}}
 footer small{color:#cdb8a5}
 footer a{display:inline-block;margin-top:14px;color:#fff;text-decoration:none;border:1px solid #ffffff40;border-radius:99px;padding:7px 18px;font-size:14px}
 </style>
@@ -230,8 +248,14 @@ footer a{display:inline-block;margin-top:14px;color:#fff;text-decoration:none;bo
 </section>
 
 <footer>
-  <p class="q serif">每一個平凡的日子，都在醞釀不平凡的未來。</p>
-  <p class="s">Small Steps, Big Changes.　For you, For me, ForMosa.</p>
+  <div class="qbox">
+    <div class="qtop"><span class="ql">今日金句・中英文聽說練習</span><div class="qseg" role="group" aria-label="英文語音"><button data-qv="us">美式</button><button data-qv="uk">英式</button><button data-qv="kk" class="kkonly">Kokoro AI</button></div></div>
+    <div class="qline" data-q="zh"><p class="q serif">每一個平凡的日子，都在醞釀不平凡的未來。</p><div class="qc"><button class="ql1" data-qa="say">聽中文</button><button class="ql2" data-qa="rec">錄音</button><button class="ql3" data-qa="mine" disabled>回放</button><button class="ql4" data-qa="cmp" disabled>對照</button></div></div>
+    <div class="qline" data-q="en1"><p class="s">Small Steps, Big Changes.</p><div class="qc"><button class="ql1" data-qa="say">聽英文</button><button class="ql2" data-qa="rec">錄音</button><button class="ql3" data-qa="mine" disabled>回放</button><button class="ql4" data-qa="cmp" disabled>對照</button></div></div>
+    <div class="qline" data-q="en2"><p class="s">For you, For me, ForMosa.</p><div class="qc"><button class="ql1" data-qa="say">聽英文</button><button class="ql2" data-qa="rec">錄音</button><button class="ql3" data-qa="mine" disabled>回放</button><button class="ql4" data-qa="cmp" disabled>對照</button></div></div>
+    <button class="qall" id="qAll">▶ 三句連續播放</button>
+    <p class="qnote" id="qNote">按「錄音」開始、再按一次停止；「對照」會先播示範再播你的錄音。錄音只存在這個瀏覽器，不會上傳。</p>
+  </div>
   <small>2027 月曆合輯・安迪哥 20 張 × SoR Friends 13 張・33 張高解析原圖免費下載</small><br>
   <a href="#top">回到頂端 ↑</a>
 </footer>
@@ -353,6 +377,43 @@ $("lbStage").addEventListener("touchend",e=>{if(sx===null)return;const dx=e.chan
 const tabs=[...document.querySelectorAll("nav.top a")];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tabs.forEach(t=>t.classList.toggle("on",t.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
 ["andy","sor","compare","year","guide"].forEach(id=>io.observe($(id)));
+}
+</script>
+<script>
+{
+const MODEQ=typeof MODE!=="undefined"?MODE:"web";
+const Q={zh:{text:"每一個平凡的日子，都在醞釀不平凡的未來。",lang:"zh",k:"q_zh"},en1:{text:"Small steps, big changes.",lang:"en",k:"q_en1",ku:"q_uk1"},en2:{text:"For you, for me, Formosa.",lang:"en",k:"q_en2",ku:"q_uk2"}};
+const st={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let qm=st.get("dateVoice","us");if(MODEQ!=="web"){document.querySelectorAll(".kkonly").forEach(b=>b.remove());if(qm==="kk")qm="us"}
+const segs=[...document.querySelectorAll("[data-qv]")];
+const setQ=m=>{qm=m;st.set("dateVoice",m);segs.forEach(b=>b.setAttribute("aria-pressed",b.dataset.qv===m))};setQ(qm);
+segs.forEach(b=>b.onclick=()=>setQ(b.dataset.qv));
+const syn=window.speechSynthesis;let vs=[];const lv=()=>{vs=syn?syn.getVoices():[]};if(syn){lv();syn.onvoiceschanged=lv}
+setInterval(()=>{if(syn&&syn.speaking&&!syn.paused){syn.pause();syn.resume()}},10000);
+function pv(lang){const pref=lang==="zh"?["Google 國語（臺灣）","Microsoft HsiaoChen","Meijia","Google 普通话"]:lang==="uk"?["Google UK English Female","Google UK English Male","Daniel","Serena"]:["Google US English","Samantha","Microsoft Aria","Microsoft Jenny"];
+  for(const n of pref){const v=vs.find(v=>v.name.indexOf(n)===0);if(v)return v}
+  const code=lang==="zh"?"zh-TW":lang==="uk"?"en-GB":"en-US";return vs.find(v=>v.lang&&v.lang.replace("_","-")===code)||vs.find(v=>v.lang&&v.lang.indexOf(lang==="zh"?"zh":"en")===0)||null}
+const pl=new Audio();let stopQ=null;
+function halt(){if(stopQ){stopQ();stopQ=null}if(syn)syn.cancel();pl.pause()}
+function tts(text,lang){return new Promise(res=>{if(!syn)return res();syn.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==="zh"?"zh-TW":lang==="uk"?"en-GB":"en-US";const v=pv(lang);if(v)u.voice=v;u.rate=lang==="zh"?0.95:0.9;
+  let d=false;const f=()=>{if(!d){d=true;clearTimeout(t);res()}};const t=setTimeout(f,2000+text.length*160);u.onend=f;u.onerror=f;stopQ=f;setTimeout(()=>syn.speak(u),60)})}
+function clip(p){return new Promise(res=>{pl.src="audio/k/"+p+".mp3";pl.playbackRate=0.95;let d=false;const f=()=>{if(!d){d=true;res()}};pl.onended=f;pl.onerror=f;stopQ=f;pl.play().catch(f)})}
+function say(id){halt();const x=Q[id];if(qm==="kk")return clip(x.k);if(x.lang==="zh")return tts(x.text,"zh");return tts(x.text,qm==="uk"?"uk":"us")}
+const mine={};let rec=null,recId=null,recB=null,strm=null,tmr=0;
+async function toggle(id,b){
+  if(rec&&recId===id){rec.stop();return}if(rec)rec.stop();
+  if(!navigator.mediaDevices||!window.MediaRecorder){document.getElementById("qNote").textContent="這個瀏覽器不支援錄音，請改用 Chrome、Edge 或 Safari。";return}
+  try{if(!strm)strm=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){document.getElementById("qNote").textContent="沒有取得麥克風權限：請在網址列允許使用麥克風後再試。";return}
+  halt();const ch=[];rec=new MediaRecorder(strm);recId=id;recB=b;
+  rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+  rec.onstop=()=>{clearTimeout(tmr);const bl=new Blob(ch,{type:rec.mimeType||"audio/webm"});if(mine[id])URL.revokeObjectURL(mine[id]);mine[id]=URL.createObjectURL(bl);
+    recB.classList.remove("recing");recB.textContent="重錄";document.querySelectorAll('[data-q="'+id+'"] [data-qa="mine"],[data-q="'+id+'"] [data-qa="cmp"]').forEach(x=>x.disabled=false);rec=null;recId=null;recB=null};
+  rec.start();b.classList.add("recing");b.textContent="停止";tmr=setTimeout(()=>{if(rec&&recId===id)rec.stop()},15000);
+}
+function playMine(id){return new Promise(res=>{if(!mine[id])return res();halt();pl.src=mine[id];pl.playbackRate=1;pl.onended=res;pl.onerror=res;stopQ=res;pl.play().catch(res)})}
+document.querySelectorAll(".qline").forEach(l=>{const id=l.dataset.q;l.addEventListener("click",async e=>{const b=e.target.closest("[data-qa]");if(!b)return;const a=b.dataset.qa;
+  if(a==="say")say(id);else if(a==="rec")toggle(id,b);else if(a==="mine")playMine(id);else if(a==="cmp"){await say(id);await new Promise(r=>setTimeout(r,350));await playMine(id)}})});
+document.getElementById("qAll").onclick=async()=>{for(const id of ["zh","en1","en2"]){await say(id);await new Promise(r=>setTimeout(r,400))}};
 }
 </script>
 </body>

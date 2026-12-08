@@ -74,6 +74,8 @@ button,a,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .tabs button:hover{border-color:var(--ink)}
 .tabs button[aria-selected=true]{background:var(--berry);border-color:var(--berry);color:#fff}
 .mset{display:none}
+@media(max-width:600px){.rf{margin-left:auto;padding:0 11px}.rft{display:none}.row1 .mset{margin-left:0}.bar .row1{column-gap:6px}.seg button{padding:0 8px}}
+@media(max-width:380px){.seg button{padding:0 6px;font-size:13px}.rf,.mset{padding:0 8px!important}}
 @media(max-width:600px){.stat{display:none}.spd input{width:120px}.seg button{padding:0 9px}.mset{display:inline-block;margin-left:auto}.row1 .spd,.row1 #reload{display:none}.row1.open .spd,.row1.open #reload{display:flex}.bar .row1{padding-top:8px;padding-bottom:6px}.tabs{padding-bottom:8px}}
 </style>
 <div class="bar">
@@ -81,7 +83,8 @@ button,a,input,select{font:inherit;color:inherit}button{cursor:pointer}
     <div class="row1">
       <div class="seg" role="group" aria-label="語音"><button data-voice="us">美式英文</button><button data-voice="uk">英式英文</button><button data-voice="kk">Kokoro AI</button></div>
       <label class="spd">語速 <input type="range" id="speed" min="0.6" max="1.2" step="0.05" value="0.9"><output id="spdOut">0.9×</output></label>
-      <button class="small" id="reload" title="語音沒聲音或卡住時按這裡">↻ 重新載入語音</button>
+      <button class="small" id="reload" title="語音沒聲音或卡住時按這裡">重新載入語音</button>
+      <button class="small rf" type="button" onclick="location.reload()" title="重新整理頁面" aria-label="重新整理頁面">↻<span class="rft"> 重新整理</span></button>
       <button class="small mset" id="mset" aria-expanded="false">設定</button>
       <span class="stat" id="stat">已錄音 0 項</span>
     </div>
