@@ -249,7 +249,7 @@ footer a{display:inline-block;margin-top:14px;color:#fff;text-decoration:none;bo
 
 <footer>
   <div class="qbox">
-    <div class="qtop"><span class="ql">今日金句・中英文聽說練習</span><div class="qseg" role="group" aria-label="英文語音"><button data-qv="us">美式</button><button data-qv="uk">英式</button><button data-qv="kk" class="kkonly">Kokoro AI</button></div></div>
+    <div class="qtop"><span class="ql">今日金句・中英文聽說練習（中文為台灣國語語音）</span><div class="qseg" role="group" aria-label="英文語音"><button data-qv="us">美式</button><button data-qv="uk">英式</button><button data-qv="kk" class="kkonly">Kokoro AI</button></div></div>
     <div class="qline" data-q="zh"><p class="q serif">每一個平凡的日子，都在醞釀不平凡的未來。</p><div class="qc"><button class="ql1" data-qa="say">聽中文</button><button class="ql2" data-qa="rec">錄音</button><button class="ql3" data-qa="mine" disabled>回放</button><button class="ql4" data-qa="cmp" disabled>對照</button></div></div>
     <div class="qline" data-q="en1"><p class="s">Small Steps, Big Changes.</p><div class="qc"><button class="ql1" data-qa="say">聽英文</button><button class="ql2" data-qa="rec">錄音</button><button class="ql3" data-qa="mine" disabled>回放</button><button class="ql4" data-qa="cmp" disabled>對照</button></div></div>
     <div class="qline" data-q="en2"><p class="s">For you, For me, ForMosa.</p><div class="qc"><button class="ql1" data-qa="say">聽英文</button><button class="ql2" data-qa="rec">錄音</button><button class="ql3" data-qa="mine" disabled>回放</button><button class="ql4" data-qa="cmp" disabled>對照</button></div></div>
@@ -390,15 +390,15 @@ const setQ=m=>{qm=m;st.set("dateVoice",m);segs.forEach(b=>b.setAttribute("aria-p
 segs.forEach(b=>b.onclick=()=>setQ(b.dataset.qv));
 const syn=window.speechSynthesis;let vs=[];const lv=()=>{vs=syn?syn.getVoices():[]};if(syn){lv();syn.onvoiceschanged=lv}
 setInterval(()=>{if(syn&&syn.speaking&&!syn.paused){syn.pause();syn.resume()}},10000);
-function pv(lang){const pref=lang==="zh"?["Google 國語（臺灣）","Microsoft HsiaoChen","Meijia","Google 普通话"]:lang==="uk"?["Google UK English Female","Google UK English Male","Daniel","Serena"]:["Google US English","Samantha","Microsoft Aria","Microsoft Jenny"];
+function pv(lang){const pref=lang==="zh"?["Google 國語（臺灣）","Microsoft HsiaoChen","Microsoft Hanhan","Microsoft Yating","Meijia"]:lang==="uk"?["Google UK English Female","Google UK English Male","Daniel","Serena"]:["Google US English","Samantha","Microsoft Aria","Microsoft Jenny"];
   for(const n of pref){const v=vs.find(v=>v.name.indexOf(n)===0);if(v)return v}
-  const code=lang==="zh"?"zh-TW":lang==="uk"?"en-GB":"en-US";return vs.find(v=>v.lang&&v.lang.replace("_","-")===code)||vs.find(v=>v.lang&&v.lang.indexOf(lang==="zh"?"zh":"en")===0)||null}
+  const code=lang==="zh"?"zh-TW":lang==="uk"?"en-GB":"en-US";return vs.find(v=>v.lang&&v.lang.replace("_","-")===code)||(lang==="zh"?vs.find(v=>/zh[-_](TW|Hant)/i.test(v.lang||"")):null)||vs.find(v=>v.lang&&v.lang.indexOf(lang==="zh"?"zh":"en")===0)||null}
 const pl=new Audio();let stopQ=null;
 function halt(){if(stopQ){stopQ();stopQ=null}if(syn)syn.cancel();pl.pause()}
 function tts(text,lang){return new Promise(res=>{if(!syn)return res();syn.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==="zh"?"zh-TW":lang==="uk"?"en-GB":"en-US";const v=pv(lang);if(v)u.voice=v;u.rate=lang==="zh"?0.95:0.9;
   let d=false;const f=()=>{if(!d){d=true;clearTimeout(t);res()}};const t=setTimeout(f,2000+text.length*160);u.onend=f;u.onerror=f;stopQ=f;setTimeout(()=>syn.speak(u),60)})}
 function clip(p){return new Promise(res=>{pl.src="audio/k/"+p+".mp3";pl.playbackRate=0.95;let d=false;const f=()=>{if(!d){d=true;res()}};pl.onended=f;pl.onerror=f;stopQ=f;pl.play().catch(f)})}
-function say(id){halt();const x=Q[id];if(qm==="kk")return clip(x.k);if(x.lang==="zh")return tts(x.text,"zh");return tts(x.text,qm==="uk"?"uk":"us")}
+function say(id){halt();const x=Q[id];if(x.lang==="zh")return tts(x.text,"zh");if(qm==="kk")return clip(x.k);return tts(x.text,qm==="uk"?"uk":"us")}
 const mine={};let rec=null,recId=null,recB=null,strm=null,tmr=0;
 async function toggle(id,b){
   if(rec&&recId===id){rec.stop();return}if(rec)rec.stop();
